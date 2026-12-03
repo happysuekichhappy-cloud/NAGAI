@@ -1,0 +1,26 @@
+{
+  "note": "記録で確認できた数字だけを入れています。粗利と利益率は、Pricetarの画面かシートの値です。区分（リピート／単発）が違うものは、教えてください。",
+  "items": [
+    {"name": "エレコム ポータブルSSD 1TB", "asin": "B094CHR31B", "type": "oneshot", "kind": "win", "cost": 10100, "price": 22100, "profit": 9154, "rate": 41.4, "sold": 1, "where": "イオンスタイル", "note": "赤ポップの在庫処分。在庫を全部買った。同じ店でのリピートは不可。11/28に売れた。"},
+    {"name": "エレコム ポータブルSSD 500GB", "asin": "B094BZV9BF", "type": "oneshot", "kind": "win", "cost": 8080, "price": 13400, "profit": 3469, "rate": 25.9, "sold": 1, "where": "イオンスタイル", "note": "同上。11/28に売れた。"},
+    {"name": "ドナルドのチョコ缶", "asin": "B07BT6GK15", "type": "repeat", "kind": "win", "cost": 1000, "price": 4200, "profit": 2225, "rate": 53, "sold": 12, "where": "ディズニーストア", "note": "在庫切れ通知から15個を再仕入れ。14個を輸送中、残り1個は抹茶と一緒に追加納品。粗利はポイント84pt込み。"},
+    {"name": "ミッキーのおせんべい", "asin": "B06W2MM94P", "type": "repeat", "kind": "win", "cost": 1300, "price": 2350, "profit": 352, "rate": 15, "sold": 11, "where": "ディズニーストア", "note": "11/15に5個を再仕入れ。"},
+    {"name": "百姓番茶", "asin": "B00O40FXCM", "type": "repeat", "kind": "win", "cost": 1728, "price": 3053, "profit": 410, "rate": 13.4, "sold": 4, "where": "", "note": "価格追従で値下がり。11/9時点では約19%だった。"},
+    {"name": "エルパ 糸くずフィルター", "asin": "B00XTPOW52", "type": "unknown", "kind": "win", "cost": 99, "price": 620, "profit": 235, "rate": 37.9, "sold": 1, "where": "", "note": "仕入れ99円の消耗品。11/28に売れた。"},
+    {"name": "青嵐（丸久小山園）", "asin": "B006UP0FOU", "type": "repeat", "kind": "win", "cost": 2160, "price": 3445, "profit": 481, "rate": 14.0, "sold": 1, "where": "丸久小山園", "note": "invalid_productを再登録で突破。11/13に1個売れた。粗利は3,445円で私が計算した値。"},
+    {"name": "七味（やげん堀）", "asin": "B07HNMGGP9", "type": "repeat", "kind": "watch", "cost": 307, "price": 800, "profit": 166, "rate": 21, "sold": null, "where": "", "note": "利益率は高い。納品15個のうち14個が受領され、11/18時点で12日売れていなかった。"},
+    {"name": "トキワ べんりで酢 2本セット", "asin": "B07HGN7HY9", "type": "repeat", "kind": "win", "cost": 1760, "price": 3330, "profit": 510, "rate": 15.3, "sold": null, "where": "", "note": "10月の表の数字。11/5に再購入。"},
+    {"name": "五十鈴（丸久小山園）", "asin": "B00E92YWKY", "type": "repeat", "kind": "watch", "cost": 2592, "price": 3939, "profit": null, "rate": null, "sold": null, "where": "丸久小山園", "note": "価格追従で3,939円（11/14）。11/5の計算では、販売4,080円で粗利約610円。"},
+    {"name": "山政小山園 抹茶300g（加工用）", "asin": "B00DK376YM", "type": "repeat", "kind": "new", "cost": 3790, "price": 6600, "profit": 1635, "rate": 24.8, "sold": 0, "where": "楽天（A-プライス）", "note": "12/3に5個を注文（1/27払い）。新品7人で月約9個。赤字ストッパー5,300円。賞味期限は届いたら確認。"},
+    {"name": "マックス うるおう無添加ボディソープ 1200mL", "asin": "B01N9SZJ30", "type": "unknown", "kind": "new", "cost": 790, "price": 2356, "profit": 866, "rate": 36.8, "sold": 0, "where": "ロイヤルホームセンター（推定）", "note": "試し仕入れ3個。納品前。"},
+    {"name": "KODO 無添加ももの葉ローション", "asin": "B07SYZRL4S", "type": "unknown", "kind": "new", "cost": 493, "price": 2580, "profit": 1377, "rate": 53.4, "sold": 0, "where": "ロイヤルホームセンター（推定）", "note": "ランキングのデータなし。2,580円の根拠が未確認。医薬部外品。"},
+    {"name": "ポップコーン専用調味塩（FLAVACOL）", "asin": "B00C56SUD6", "type": "repeat", "kind": "watch", "cost": 280, "price": 520, "profit": 47, "rate": 9.0, "sold": null, "where": "楽天", "note": "自己発送（ネコポス）で出品中。20個。粗利は送料約160円を引いた概算。最大注文数4。"},
+    {"name": "ザーグ トーキングフィギュア", "asin": "B08KXTWZH9", "type": "repeat", "kind": "thin", "cost": 5500, "price": 7300, "profit": 366, "rate": 5.0, "sold": null, "where": "ディズニーストア", "note": "薄利。11/15に4個を追加。数を絞る方針だった。"},
+    {"name": "ミッキーのチョコ缶（T.L.S）", "asin": "B0FWX6MGBV", "type": "repeat", "kind": "thin", "cost": 1600, "price": 2445, "profit": 141, "rate": 5.8, "sold": 4, "where": "ディズニーストア", "note": "11/15に5個を購入。ドナルド缶のほうが利益が大きい。"},
+    {"name": "ミッキー ベイクドチョコクランチ", "asin": "B078YNRCVC", "type": "repeat", "kind": "thin", "cost": 2000, "price": 2800, "profit": null, "rate": null, "sold": null, "where": "ディズニーストア", "note": "3か月で約3,500円から約2,800円に下落。11/23時点で粗利はほぼゼロ。"},
+    {"name": "ベイマックス シールセット", "asin": "B07TS6B4TK", "type": "unknown", "kind": "thin", "cost": 500, "price": 929, "profit": 42, "rate": 4.5, "sold": 3, "where": "", "note": "再仕入れは見送りが無難。"},
+    {"name": "粧美堂 バッグチャーム", "asin": "B0G3XVNJBB", "type": "unknown", "kind": "thin", "cost": 550, "price": 980, "profit": 88, "rate": 9, "sold": 1, "where": "", "note": "薄め。"},
+    {"name": "ミーレ ディスケーラー", "asin": "B00JOYI9BU", "type": "repeat", "kind": "watch", "cost": null, "price": 2760, "profit": null, "rate": null, "sold": null, "where": "", "note": "自己発送（FBM）3個。11/30時点で20日以上売れていない。停止中の行。"},
+    {"name": "ByUR 保湿ケア フェイスクリーム", "asin": "B0BW9RRQWR", "type": "unknown", "kind": "watch", "cost": 1099, "price": 3073, "profit": 1185, "rate": 38.6, "sold": 0, "where": "", "note": "販売終了・旧商品の表示。9/6の出品から売れた履歴なし。2個。"}
+  ]
+}
