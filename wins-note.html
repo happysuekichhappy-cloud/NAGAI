@@ -1,0 +1,235 @@
+<title>勝ちノート</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* Layout: 1カラムの読み物。上に目標、次に利益が出た商品の表、日付ごとの記録（新しい順）。 */
+:root {
+  --bg: #F2F5F7;
+  --surface: #FFFFFF;
+  --ink: #14212B;
+  --muted: #566771;
+  --line: #D9E1E6;
+  --win: #0E7C66;
+  --win-bg: #DDF2EC;
+  --thin: #A8500B;
+  --thin-bg: #FBE9DA;
+  --goal: #1F3A8A;
+  --goal-bg: #E4EAFB;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-head: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F171D;
+    --surface: #172229;
+    --ink: #E6EEF2;
+    --muted: #9BAAB4;
+    --line: #26343D;
+    --win: #4FD1B0;
+    --win-bg: #12342C;
+    --thin: #F0A05B;
+    --thin-bg: #3A2A1A;
+    --goal: #8EA8FF;
+    --goal-bg: #1B2748;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F171D;
+  --surface: #172229;
+  --ink: #E6EEF2;
+  --muted: #9BAAB4;
+  --line: #26343D;
+  --win: #4FD1B0;
+  --win-bg: #12342C;
+  --thin: #F0A05B;
+  --thin-bg: #3A2A1A;
+  --goal: #8EA8FF;
+  --goal-bg: #1B2748;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.85;
+  padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.4; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 7vw, 42px); font-weight: 700; letter-spacing: 0.02em; }
+h2 { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+h3 { font-size: 16px; font-weight: 700; color: var(--win); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.lead { margin-top: 14px; max-width: 34em; }
+
+.goal { background: var(--goal-bg); border-radius: 10px; padding: 20px max(16px, 4vw); display: flex; flex-direction: column; gap: 14px; }
+.goal .big { font-family: var(--font-head); font-size: clamp(30px, 8vw, 44px); font-weight: 700; color: var(--goal); line-height: 1.2; }
+.goal .big small { font-size: 0.45em; font-weight: 500; margin-left: 0.4em; }
+.goal ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.goal .note { font-size: 13px; color: var(--muted); }
+
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+th { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.bar { display: block; height: 6px; border-radius: 3px; background: var(--win); width: var(--w); min-width: 3px; margin-top: 4px; }
+.bar.thin { background: var(--thin); }
+.tag { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 10px; background: var(--win-bg); color: var(--win); white-space: nowrap; }
+.tag.thin { background: var(--thin-bg); color: var(--thin); }
+
+.days { display: flex; flex-direction: column; gap: 26px; }
+.day { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 6px 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.day ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; min-width: 0; }
+.day li { overflow-wrap: anywhere; }
+.day b { font-weight: 700; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.cols > div { min-width: 0; }
+.cols ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.thinlist b { color: var(--thin); }
+footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 560px) {
+  .day { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>勝ちノート</h1>
+    <p class="sub">末吉ストア／永井駿 ・ 最終更新 2026-12-03</p>
+    <p class="lead">うまくいかない日に、読み返すためのノートです。記録に残っている事実だけを書いています。確認していない数字は、「未確認」と書いています。</p>
+  </header>
+
+  <section class="goal" aria-labelledby="goal-h">
+    <h2 id="goal-h" style="margin:0">目標</h2>
+    <p class="big">月10万円<small>粗利</small></p>
+    <ul>
+      <li>1日あたり約3,300円、1週間あたり約2.5万円。</li>
+      <li>1個あたりの粗利が約500円なら月約200個、約1,000円なら月約100個。</li>
+      <li>参考: 11/1〜11/9は23個で、Pricetar上の利益が5,488円（1個あたり約240円）。SSD2つは1個あたり約6,300円。</li>
+    </ul>
+    <p class="note">道筋: ①勝ったリピート商品を切らさない ②店舗の赤ポップで粗利の大きい商品を見つける ③薄利（5%以下）は減らす。毎週、粗利の合計を一緒に見る。</p>
+  </section>
+
+  <section aria-labelledby="items-h">
+    <h2 id="items-h">利益が出た商品</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>商品</th><th class="num">仕入れ</th><th class="num">販売価格</th><th>粗利（利益率）</th><th class="num">売れた個数</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>エレコム ポータブルSSD 1TB</td><td class="num">10,100円</td><td class="num">22,100円</td><td><b>9,154円</b>（41.4%）<span class="bar" style="--w:100%"></span></td><td class="num">1</td></tr>
+          <tr><td>エレコム ポータブルSSD 500GB</td><td class="num">8,080円</td><td class="num">13,400円</td><td><b>3,469円</b>（25.9%）<span class="bar" style="--w:38%"></span></td><td class="num">1</td></tr>
+          <tr><td>ドナルドのチョコ缶</td><td class="num">1,000円</td><td class="num">4,200円</td><td><b>2,225円</b>（53%）<span class="bar" style="--w:24%"></span></td><td class="num">12</td></tr>
+          <tr><td>百姓番茶</td><td class="num">1,728円</td><td class="num">3,053円</td><td><b>410円</b>（13.4%）<span class="bar" style="--w:4.5%"></span></td><td class="num">4</td></tr>
+          <tr><td>ミッキーのおせんべい</td><td class="num">1,300円</td><td class="num">2,350円</td><td><b>352円</b>（15%）<span class="bar" style="--w:3.8%"></span></td><td class="num">11</td></tr>
+          <tr><td>エルパ 糸くずフィルター</td><td class="num">99円</td><td class="num">620円</td><td><b>235円</b>（37.9%）<span class="bar" style="--w:2.6%"></span></td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:10px">Pricetarの在庫一覧と注文一覧の数字（手数料は仮計算を含む）。ドナルドのチョコ缶の粗利は、ポイント84pt込みです。</p>
+  </section>
+
+  <section aria-labelledby="log-h">
+    <h2 id="log-h">勝ちの記録（新しい順）</h2>
+    <div class="days">
+      <div class="day">
+        <h3>2026-12-03</h3>
+        <ul>
+          <li><b>ドナルドのチョコ缶が、売れ筋に育った。</b>価格4,200円、仕入れ1,000円、粗利2,225円（53%）、通算12個が売れた。11/18に、在庫切れの通知から再仕入れした商品。</li>
+          <li>抹茶（山政小山園）は、買う前にKeepaで回転の遅さを見て、<b>10個の予定を5個に減らした</b>（18,950円）。</li>
+          <li>ドナルド缶の追加の1個は、新しいSKUを作らず、既存SKUに足す形で、重複を避けた。</li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>2026-11-30〜12-01</h3>
+        <ul>
+          <li><b>重複した納品プラン4つを、1つにまとめて、18個を発送</b>（輸送中）。見込みの粗利は18,438円（Pricetar上、未確定）。</li>
+          <li>ホームセンター（ロイヤル）で、<b>試し仕入れ</b>（マックス ボディソープ3個、KODO ローション2個）。「試し仕入れは3個まで」を守った。粗利は、ボディソープ866円（36.8%）の見込み。KODOは、価格の根拠が未確認。</li>
+          <li>買う前に調べて、トワイニング、エラスチックテープを<b>見送った</b>。損をする前に止まれた。</li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>2026-11-27〜28</h3>
+        <ul>
+          <li><b>11/28 イオンスタイルの赤ポップで見つけたエレコムSSD2つが売れた。</b>1TBは粗利9,154円（41.4%）、500GBは粗利3,469円（25.9%）。2つで約12,600円。在庫を全部買って、11/24にSKUを作り、11/25に発送、11/28に売れた。</li>
+          <li>同じ日に、エルパ 糸くずフィルター（仕入れ99円、粗利235円、37.9%）も売れた。</li>
+          <li><b>11/27 楽天カードの引落200,285円を、分割せずに乗り切った</b>（銀行残高は約17,000円）。</li>
+          <li>勉強会に参加して、メモを残した。</li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>2026-11-18〜25</h3>
+        <ul>
+          <li><b>11/25 破損した1個を除いて、29個を発送した。</b>破損品を、正直に取り除いた。</li>
+          <li><b>11/24 Amazonの支払いをリクエストして</b>、47,517円が銀行に入った。11/27の引落に間に合った。</li>
+          <li><b>11/23 Gold Medalの出品許可が承認された</b>（11/18に申請）。ポップコーン調味塩の自己発送の出品を始めた。</li>
+          <li>11/23 初めての評価（★3）に、丁寧に公開返信した。事実だけを書いて、評価の変更をお願いするようなことは、しなかった。</li>
+          <li>11/20 偽サイトの疑いに気づいて、何も入力しなかった。</li>
+        </ul>
+      </div>
+      <div class="day">
+        <h3>2026-11-11〜17</h3>
+        <ul>
+          <li><b>青嵐の登録エラー（invalid_product）を、あきらめずに、削除と再登録で突破した</b>（11/11）。</li>
+          <li>11/13 再登録した青嵐が売れた。</li>
+          <li>11/15 ドナルドのチョコ缶が在庫切れで、15個を再仕入れ（シートの記録では粗利919円、34.7%。その後、価格が4,200円に上がった）。<b>在庫切れの通知が、仕入れにつながった。</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="learn-h">
+    <h2 id="learn-h">今月の数字と、学び</h2>
+    <div class="cols">
+      <div>
+        <h3 style="color:var(--ink);margin-bottom:8px">今月の数字（記録から）</h3>
+        <ul>
+          <li>11/1〜11/9: 売上75,732円（23個）、Pricetar上の利益5,488円。</li>
+          <li>11/20〜11/27: 商品代金97,901円。</li>
+          <li>Amazonの支払い: 10/18が41,316円、11/1が39,923円、11/20が47,517円。</li>
+          <li>利益率が高いリピート商品: 七味（約21%）、百姓番茶（約19%）、酢（約17%）、ドナルドのチョコ缶（約35%→最近は53%）。</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--ink);margin-bottom:8px">仕組みを作った</h3>
+        <ul>
+          <li>スプレッドシート＋メールで、自動で商品を登録する仕組み（リピート商品一覧、保留リスト）。</li>
+          <li>毎朝の在庫切れ通知、毎週の保留リストの自動整理。</li>
+          <li>日々の記録と、運用メモ。</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--win);margin-bottom:8px">勝った商品の共通点</h3>
+        <ul>
+          <li>処分価格の電化製品（赤ポップ）。</li>
+          <li>安い消耗品・部品。</li>
+          <li>食品のリピート商品。</li>
+          <li>ディズニーの缶もの。</li>
+        </ul>
+      </div>
+      <div class="thinlist">
+        <h3 style="color:var(--thin);margin-bottom:8px">薄かったもの</h3>
+        <ul>
+          <li><b>ザーグ</b>: 粗利5%。</li>
+          <li><b>ベイマックスのシール</b>: 4.5%。</li>
+          <li><b>ミッキーのチョコ</b>: ほぼゼロ。</li>
+          <li><b>ネットの食品</b>: 競合が多く、薄利になりやすい。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    このページは、記録ファイル（wins-note.md）から作っています。新しい勝ちを報告すると、Claudeが記録に追記して、このページも更新します。数字は、Pricetarやセラーセントラルの画面から読み取った値で、粗利には確定していないものを含みます。
+  </footer>
+</div>
